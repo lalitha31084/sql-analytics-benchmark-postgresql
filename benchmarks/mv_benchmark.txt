@@ -1,0 +1,21 @@
+============================================
+  MATERIALIZED VIEW BENCHMARK
+============================================
+
+Initial MV Creation Time: 85.45 ms
+
+MV Read Performance:
+  SELECT * FROM daily_revenue_stats: 1.191 ms
+
+Live Query Performance (Window Function):
+  Same logic without MV: 69.937 ms
+
+Read Speedup Factor: 58.7x
+
+Refresh Performance:
+  REFRESH MATERIALIZED VIEW after 10,000 new orders: 83.63 ms
+
+Analysis:
+  The materialized view provides ~59x read performance improvement.
+  Refresh cost (83.6ms) is comparable to initial creation (85.5ms),
+  since the full query must be re-executed.

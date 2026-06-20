@@ -1,0 +1,37 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: pg_benchmark
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-analytics_bench}
+      POSTGRES_USER: ${POSTGRES_USER:-benchuser}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-benchpass}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init:/docker-entrypoint-initdb.d
+      - ./queries:/queries
+      - ./benchmarks:/benchmarks
+      - ./results:/results
+      - ./scripts:/scripts
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-benchuser} -d ${POSTGRES_DB:-analytics_bench}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    command: >
+      postgres
+      -c shared_buffers=512MB
+      -c work_mem=64MB
+      -c effective_cache_size=1GB
+      -c maintenance_work_mem=256MB
+      -c random_page_cost=1.1
+      -c effective_io_concurrency=200
+      -c max_connections=50
+
+volumes:
+  pgdata:

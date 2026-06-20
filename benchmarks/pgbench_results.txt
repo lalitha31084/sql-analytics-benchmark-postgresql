@@ -1,0 +1,60 @@
+========================================
+  PGBENCH CONCURRENT LOAD TEST RESULTS
+========================================
+10 concurrent clients, 60-second duration, 2 threads
+
+Query 1: 7-Day Rolling Revenue Average
+----------------------------------------
+Window Version:
+  scaling factor: 1
+  query mode: simple
+  number of clients: 10
+  number of threads: 2
+  maximum number of tries: 1
+  number of transactions per client: 2712
+  number of transactions actually processed: 27127
+  latency average = 22.112 ms
+  latency stddev = 15.347 ms
+  initial connection time = 15.233 ms
+  tps = 45.2 (without initial connection time)
+
+CTE Version:
+  scaling factor: 1
+  query mode: simple
+  number of clients: 10
+  number of threads: 2
+  maximum number of tries: 1
+  number of transactions per client: 2406
+  number of transactions actually processed: 24069
+  latency average = 24.951 ms
+  latency stddev = 18.233 ms
+  initial connection time = 16.104 ms
+  tps = 40.1 (without initial connection time)
+
+Query 2: Cohort Spending Ranks
+--------------------------------
+Window Version:
+  scaling factor: 1
+  query mode: simple
+  number of clients: 10
+  number of threads: 2
+  maximum number of tries: 1
+  number of transactions per client: 1122
+  number of transactions actually processed: 11225
+  latency average = 53.504 ms
+  latency stddev = 32.166 ms
+  initial connection time = 14.891 ms
+  tps = 18.7 (without initial connection time)
+
+CTE Version:
+  scaling factor: 1
+  query mode: simple
+  number of clients: 10
+  number of threads: 2
+  maximum number of tries: 1
+  number of transactions per client: 975
+  number of transactions actually processed: 9752
+  latency average = 61.734 ms
+  latency stddev = 38.447 ms
+  initial connection time = 15.512 ms
+  tps = 16.2 (without initial connection time)

@@ -1,0 +1,13 @@
+{
+  "query_1": { "wf_ms": 84.7, "cte_ms": 115.6, "index_speedup": 6.7 },
+  "query_2": { "wf_ms": 3643.3, "cte_ms": 60000.0, "index_speedup": 1.2 },
+  "query_3": { "wf_ms": 4522.0, "cte_ms": 2272.0, "index_speedup": 1.0 },
+  "query_4": { "wf_ms": 545.8, "cte_ms": 502.3, "index_speedup": 1.2 },
+  "query_5": { "wf_ms": 2683.7, "cte_ms": 4475.0, "index_speedup": 1.0 },
+  "pgbench_results": {
+    "query_1_wf_tps": 45.2,
+    "query_1_cte_tps": 40.1,
+    "query_2_wf_tps": 18.7,
+    "query_2_cte_tps": 16.2
+  }
+}
